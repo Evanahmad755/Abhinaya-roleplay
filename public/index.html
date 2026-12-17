@@ -61,7 +61,7 @@ let last = '';
 function el(tag, text) { const n = document.createElement(tag); if (text) n.textContent = text; return n; }
 async function load() {
   try {
-    const d = await (await fetch('updates.json?t=' + Date.now());
+    const d = await (await fetch('updates.json?t=' + Date.now())).json();
     const sig = JSON.stringify(d);
     if (sig === last) return;
     last = sig;
