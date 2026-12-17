@@ -1,1 +1,83 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abhinaya Roleplay</title>
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1c030b;--panel:#2b0613;--line:#5c1029;--red:#a80c38;--text:#fbeef1;--mute:#c799a5}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.6 Figtree,sans-serif}
+h1,h2,nav b{font-family:'Chakra Petch',sans-serif;line-height:1.1}
+section,nav,footer{max-width:880px;margin:auto;padding:20px}
+nav{display:flex;align-items:center;gap:10px}nav img{width:34px}
+nav a{margin-left:auto;color:var(--text)}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:center;padding-block:48px}
+.hero img{width:100%;max-width:320px;justify-self:center;filter:drop-shadow(0 0 40px #d4145a66)}
+h1{font-size:clamp(2.5rem,9vw,4.5rem)}
+p{color:var(--mute);margin:14px 0}
+.btn{display:inline-block;background:var(--red);color:#fff;padding:12px 22px;text-decoration:none;font-weight:600;margin:6px 8px 0 0;border:1px solid var(--red);clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,12px 100%,0 50%)}
+article{background:var(--panel);border-left:4px solid var(--red);padding:16px;margin-top:14px;overflow-wrap:anywhere}
+article small{color:var(--mute)}
+article div{white-space:pre-wrap}
+article img{max-width:100%;margin-top:10px}
+footer{border-top:1px solid var(--line);color:var(--mute);margin-top:30px}
+@media(max-width:620px){.hero{grid-template-columns:1fr}.hero img{order:-1;max-width:200px}}
+</style>
+</head>
+<body>
+<nav><img src="logo.png" alt=""><b>Abhinaya</b><a href="#update">Log update</a></nav>
+<section class="hero">
+  <div>
+    <h1>Abhinaya Roleplay</h1>
+    <p>Bikin karaktermu, cari kerja, dan tulis ceritamu sendiri di kota Abhinaya.</p>
+    <a class="btn" id="discord" target="_blank" rel="noopener">Gabung Discord</a>
+    <a class="btn" id="copy" href="#">Salin IP server</a>
+  </div>
+  <img src="logo.png" alt="Logo Abhinaya Roleplay">
+</section>
+<section id="update">
+  <h2>Log update</h2>
+  <div id="list"><p>Memuat update…</p></div>
+</section>
+<footer>Abhinaya Roleplay</footer>
+<script>
+// GANTI dua baris ini
+const INVITE = 'https://discord.gg/KODE_INVITE';
+const IP = '123.45.67.89:7777';
 
+document.getElementById('discord').href = INVITE;
+const copy = document.getElementById('copy');
+copy.onclick = async e => {
+  e.preventDefault();
+  try { await navigator.clipboard.writeText(IP); copy.textContent = 'IP tersalin'; }
+  catch { copy.textContent = IP; }
+};
+
+const list = document.getElementById('list');
+let last = '';
+function el(tag, text) { const n = document.createElement(tag); if (text) n.textContent = text; return n; }
+async function load() {
+  try {
+    const d = await (await fetch('/api/updates')).json();
+    const sig = JSON.stringify(d);
+    if (sig === last) return;
+    last = sig;
+    list.replaceChildren(...d.updates.map(u => {
+      const a = el('article');
+      const when = new Date(u.time).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
+      a.append(el('small', u.author + ', ' + when), el('div', u.text));
+      u.images.forEach(src => { const i = el('img'); i.src = src; i.alt = 'Lampiran update'; a.append(i); });
+      return a;
+    }));
+    if (!d.updates.length) list.append(el('p', d.online ? 'Belum ada update.' : 'Bot Discord belum tersambung.'));
+  } catch {
+    if (!last) list.replaceChildren(el('p', 'Update belum bisa dimuat. Pastikan server.js sudah jalan.'));
+  }
+}
+load(); setInterval(load, 15000);
+</script>
+</body>
+</html>
