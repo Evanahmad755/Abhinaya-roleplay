@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#14020a">
 <title>Abhinaya Roleplay</title>
- <meta name="description" content="Abhinaya Roleplay: server SA-MP roleplay Indonesia. Bikin karakter, cari kerja, dan main bareng. Cek pengumuman dan update terbaru.">
+<meta name="description" content="Abhinaya Roleplay: server SA-MP roleplay Indonesia. Bikin karakter, cari kerja, dan main bareng. Cek pengumuman dan update terbaru.">
 <link rel="canonical" href="https://abhinaya-roleplay.github.io/">
 <meta property="og:title" content="Abhinaya Roleplay">
 <meta property="og:description" content="Server SA-MP roleplay Indonesia. Gabung Discord dan mulai mainmu.">
@@ -18,7 +18,7 @@
 :root{--bg:#14020a;--red:#d4145a;--text:#fbeef1;--mute:#d8aab8}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font:16px/1.6 Figtree,sans-serif;overflow-x:hidden;padding-bottom:calc(86px + env(safe-area-inset-bottom,0px));min-height:100vh;
+body{background:var(--bg);color:var(--text);font:16px/1.6 Figtree,sans-serif;overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom,0px);min-height:100vh;
  background-image:radial-gradient(55% 40% at 85% 5%,#d4145a66,transparent),radial-gradient(50% 45% at 5% 45%,#7a0a8a55,transparent),radial-gradient(60% 40% at 70% 95%,#a80c3866,transparent)}
 h1,h2,h3,.brand{font-family:'Chakra Petch',sans-serif;line-height:1.1}
 .wrap{max-width:920px;margin:auto;padding:0 18px;position:relative;z-index:1}
@@ -36,16 +36,23 @@ h1,h2,h3,.brand{font-family:'Chakra Petch',sans-serif;line-height:1.1}
 .spark{position:fixed;width:14px;height:14px;color:#ff9bb9;pointer-events:none;z-index:20;animation:pop .7s ease-out forwards}
 @keyframes pop{to{transform:translate(var(--x),var(--y)) scale(.2) rotate(180deg);opacity:0}}
 
-nav{position:sticky;top:calc(10px + env(safe-area-inset-top,0px));z-index:10;margin:10px auto 0;width:calc(100% - 20px);max-width:880px;border-radius:99px;padding:0 10px 0 14px}
+nav{position:sticky;top:calc(10px + env(safe-area-inset-top,0px));z-index:10;margin:10px auto 0;width:calc(100% - 20px);max-width:880px;border-radius:99px;padding:0 16px 0 14px}
 nav .in{display:flex;align-items:center;gap:10px;height:54px;position:relative;z-index:1}
 nav img{width:28px}.brand{font-weight:700;letter-spacing:.5px;font-size:.95rem}
-nav a{color:var(--text);opacity:.8;text-decoration:none;margin-left:12px;font-size:.9rem}
+nav a{color:var(--text);opacity:.8;text-decoration:none;margin-left:14px;font-size:.9rem}
 nav a:first-of-type{margin-left:auto}
-#snd{font-size:1.05rem;width:38px;height:38px;border-radius:50%;border:1px solid #ffffff38;background:#ffffff1c;color:#fff;cursor:pointer;margin-left:8px}
 
 .hero{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:center;padding:56px 0 30px}
-.tag{display:inline-block;padding:5px 14px;border-radius:99px;font-size:.85rem;color:var(--mute)}
-.tag i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#37e07a;margin-right:8px;box-shadow:0 0 10px #37e07a}
+
+/* status online + equalizer */
+.tag{display:inline-flex;align-items:center;padding:6px 16px;border-radius:99px;font-size:.85rem;font-weight:600;color:#6dffa6;border-color:#37e07a77;box-shadow:inset 0 1px 0 #ffffff55,0 0 20px #37e07a33}
+.eq{display:inline-flex;align-items:flex-end;gap:2px;height:14px;margin-right:10px}
+.eq i{width:3px;height:100%;background:#37e07a;border-radius:2px;transform-origin:bottom;box-shadow:0 0 8px #37e07a;animation:eq 1s ease-in-out infinite}
+.eq i:nth-child(2){animation-duration:.7s;animation-delay:-.3s}
+.eq i:nth-child(3){animation-duration:1.2s;animation-delay:-.6s}
+.eq i:nth-child(4){animation-duration:.85s;animation-delay:-.15s}
+@keyframes eq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+
 h1{font-size:clamp(2.6rem,10vw,4.8rem);margin:16px 0;background:linear-gradient(90deg,#fff,#ff8fb1 60%,#d4145a);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{color:var(--mute);max-width:460px}
 .btn{display:inline-block;color:#fff;padding:13px 26px;text-decoration:none;font-weight:600;margin:20px 10px 0 0;border-radius:99px;background:linear-gradient(135deg,#ff3c7899,#a80c3880);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid #ffffff55;box-shadow:inset 0 1px 0 #ffffff77,0 8px 28px #d4145a55;transition:transform .2s}
@@ -73,24 +80,18 @@ section{padding:40px 0}
 .tl img{max-width:100%;border-radius:14px;margin-top:10px}
 footer{text-align:center;color:var(--mute);padding:26px;position:relative;z-index:1}
 
-/* ticker */
-#ticker{position:fixed;z-index:12;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));height:44px;border-radius:99px;overflow:hidden;display:flex;align-items:center}
-.track{display:flex;width:max-content;animation:run 38s linear infinite;position:relative;z-index:1}
-.track span{white-space:nowrap;padding-right:2em;font-size:.92rem}
-@keyframes run{to{transform:translateX(-50%)}}
-
 .rv{opacity:0;transform:translateY(24px);transition:.7s}.rv.on{opacity:1;transform:none}
 @media(max-width:620px){.hero{grid-template-columns:1fr;padding-top:34px}.hero img{order:-1;max-width:180px}nav a:not(:first-of-type){display:none}}
-@media(prefers-reduced-motion:reduce){.fo,.track,.hero img{animation:none}}
+@media(prefers-reduced-motion:reduce){.fo,.hero img,.eq i{animation:none}}
 </style>
 </head>
 <body>
 <div id="fx"></div>
-<nav class="glass"><div class="in"><img src="logo.png" alt=""><span class="brand">ABHINAYA RP</span><a href="#pengumuman">Pengumuman</a><a href="#update">Update</a><a href="#gabung">Gabung</a><button id="snd" aria-label="Suara">🔊</button></div></nav>
+<nav class="glass"><div class="in"><img src="logo.png" alt=""><span class="brand">ABHINAYA RP</span><a href="#pengumuman">Pengumuman</a><a href="#update">Update</a><a href="#gabung">Gabung</a></div></nav>
 <div class="wrap">
 <header class="hero">
   <div>
-    <span class="tag glass"><i></i>Server aktif</span>
+    <span class="tag glass"><span class="eq"><i></i><i></i><i></i><i></i></span>Server online</span>
     <h1>Abhinaya Roleplay</h1>
     <p>Bikin karaktermu, cari kerja, dan tulis ceritamu sendiri di kota Abhinaya.</p>
     <a class="btn" id="discord" target="_blank" rel="noopener">Gabung Discord</a><a class="btn o" id="copy" href="#">Salin IP server</a>
@@ -115,11 +116,10 @@ footer{text-align:center;color:var(--mute);padding:26px;position:relative;z-inde
 </section>
 </div>
 <footer>© Abhinaya Roleplay</footer>
-<div id="ticker" class="glass"><div class="track"><span id="tk1"></span><span id="tk2"></span></div></div>
 
 <script>
 // Kalau web ini ditaruh di InfinityFree, ganti jadi:
-// 'https://evanahmad755.github.io/Abhinaya-roleplay/updates.json'
+// 'https://abhinaya-roleplay.github.io/updates.json'
 const DATA = 'updates.json';
 const INVITE = 'https://discord.gg/7ExsyGQDMg';
 const IP = '139.99.45.78:7010';
@@ -128,36 +128,8 @@ const $ = id => document.getElementById(id);
 const el = (t, x, c) => { const n = document.createElement(t); if (x) n.textContent = x; if (c) n.className = c; return n; };
 $('discord').href = INVITE;
 
-/* ---------- suara ---------- */
-let ctx, muted = false;
-try { muted = localStorage.getItem('mute') === '1'; } catch {}
-$('snd').textContent = muted ? '🔇' : '🔊';
-function tone(f, d, type = 'sine', v = .06, slide = 0, at = 0) {
-  if (muted) return;
-  try {
-    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
-    if (ctx.state === 'suspended') ctx.resume();
-    const t = ctx.currentTime + at, o = ctx.createOscillator(), g = ctx.createGain();
-    o.type = type; o.frequency.setValueAtTime(f, t);
-    if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(40, f + slide), t + d);
-    g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d);
-    o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + d);
-  } catch {}
-}
-const sfx = {
-  click: () => tone(760, .09, 'triangle', .08, -380),
-  hover: () => tone(1500, .035, 'sine', .015),
-  ok: () => { tone(660, .12, 'sine', .07); tone(990, .18, 'sine', .07, 0, .1); }
-};
-$('snd').onclick = e => {
-  e.stopPropagation(); muted = !muted;
-  try { localStorage.setItem('mute', muted ? '1' : '0'); } catch {}
-  $('snd').textContent = muted ? '🔇' : '🔊'; if (!muted) sfx.ok();
-};
 const STAR = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.9L22 10l-5.5 4.8L18 22l-6-3.6L6 22l1.5-7.2L2 10l7.1-1.1z"/></svg>';
 document.addEventListener('pointerdown', e => {
-  if (e.target.closest('#snd')) return;
-  if (e.target.closest('a,button,.card,article')) sfx.click(); else tone(500, .05, 'sine', .03, 120);
   for (let i = 0; i < 6; i++) {
     const s = el('div', '', 'spark'); s.innerHTML = STAR;
     const a = Math.random() * 6.28, r = 30 + Math.random() * 40;
@@ -165,16 +137,13 @@ document.addEventListener('pointerdown', e => {
     document.body.append(s); setTimeout(() => s.remove(), 700);
   }
 });
-document.addEventListener('pointerover', e => {
-  if (e.pointerType === 'mouse' && e.target.closest('a,button,.card')) sfx.hover();
-});
 $('copy').onclick = async e => {
   e.preventDefault();
-  try { await navigator.clipboard.writeText(IP); $('copy').textContent = 'IP tersalin ✓'; sfx.ok(); }
+  try { await navigator.clipboard.writeText(IP); $('copy').textContent = 'IP tersalin ✓'; }
   catch { $('copy').textContent = IP; }
 };
 
-/* ---------- benda melayang ---------- */
+/* benda melayang */
 const SVG = {
   star: STAR,
   spark: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.8 5 2.9 7.2 8 8-5.1.8-7.2 3-8 8-.8-5-2.9-7.2-8-8 5.1-.8 7.2-3 8-8z"/></svg>',
@@ -191,11 +160,11 @@ kinds.forEach(k => {
   $('fx').append(o);
 });
 
-/* ---------- reveal ---------- */
+/* reveal */
 const io = new IntersectionObserver(es => es.forEach(x => x.isIntersecting && x.target.classList.add('on')), { threshold: .05 });
 document.querySelectorAll('.rv').forEach(n => io.observe(n));
 
-/* ---------- feed ---------- */
+/* feed */
 function card(u) {
   const a = el('article', '', 'glass');
   const meta = el('small'); meta.append(el('span', u.category, 'badge'), u.author + ' · ' + new Date(u.time).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }));
@@ -226,22 +195,11 @@ function feed(root, items, empty) {
   draw();
 }
 
-/* ---------- teks berjalan ---------- */
-function ticker(extra) {
-  const parts = ['Selamat datang di Abhinaya Roleplay', 'IP server: ' + IP, 'Gabung Discord kami'];
-  if (extra) parts.unshift(extra);
-  const t = (' ✦ ' + parts.join(' ✦ ') + ' ✦ ').repeat(3);
-  $('tk1').textContent = t; $('tk2').textContent = t;
-}
-ticker();
-
 (async () => {
   try {
     const d = await (await fetch(DATA + '?t=' + Date.now())).json();
-    const ann = d.announcements || [];
-    feed($('ann'), ann, 'Belum ada pengumuman.');
+    feed($('ann'), d.announcements || [], 'Belum ada pengumuman.');
     feed($('list'), d.updates || [], 'Belum ada update.');
-    if (ann[0]) ticker('📢 ' + ann[0].text.split('\n')[0].slice(0, 90));
   } catch {
     ['ann', 'list'].forEach(id => $(id).replaceChildren(el('p', 'Belum bisa dimuat.', 'sub')));
   }
