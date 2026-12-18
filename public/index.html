@@ -4,80 +4,133 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Abhinaya Roleplay</title>
 <link rel="icon" href="logo.png">
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#1c030b;--panel:#2b0613;--line:#5c1029;--red:#a80c38;--text:#fbeef1;--mute:#c799a5}
+:root{--bg:#14020a;--line:#6a1631;--red:#d4145a;--text:#fbeef1;--mute:#c799a5}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font:16px/1.6 Figtree,sans-serif}
-h1,h2,nav b{font-family:'Chakra Petch',sans-serif;line-height:1.1}
-section,nav,footer{max-width:880px;margin:auto;padding:20px}
-nav{display:flex;align-items:center;gap:10px}nav img{width:34px}
-nav a{margin-left:auto;color:var(--text)}
-.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:center;padding-block:48px}
-.hero img{width:100%;max-width:320px;justify-self:center;filter:drop-shadow(0 0 40px #d4145a66)}
-h1{font-size:clamp(2.5rem,9vw,4.5rem)}
-p{color:var(--mute);margin:14px 0}
-.btn{display:inline-block;background:var(--red);color:#fff;padding:12px 22px;text-decoration:none;font-weight:600;margin:6px 8px 0 0;border:1px solid var(--red);clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,12px 100%,0 50%)}
-article{background:var(--panel);border-left:4px solid var(--red);padding:16px;margin-top:14px;overflow-wrap:anywhere}
-article small{color:var(--mute)}
-article div{white-space:pre-wrap}
-article img{max-width:100%;margin-top:10px}
-footer{border-top:1px solid var(--line);color:var(--mute);margin-top:30px}
-@media(max-width:620px){.hero{grid-template-columns:1fr}.hero img{order:-1;max-width:200px}}
+body{background:var(--bg);color:var(--text);font:16px/1.6 Figtree,sans-serif;overflow-x:hidden;
+ background-image:radial-gradient(60% 40% at 80% 0%,#a80c3855,transparent),radial-gradient(50% 40% at 0% 40%,#5c102966,transparent),
+ linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:auto,auto,48px 48px,48px 48px}
+h1,h2,h3,.brand{font-family:'Chakra Petch',sans-serif;line-height:1.1}
+.wrap{max-width:920px;margin:auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:5;backdrop-filter:blur(12px);background:#14020acc;border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:10px;height:58px}
+nav img{width:30px}.brand{font-weight:700;letter-spacing:.5px}
+nav a{color:var(--mute);text-decoration:none;margin-left:16px;font-size:.95rem}
+nav a:first-of-type{margin-left:auto}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:center;padding:64px 0 40px}
+.tag{display:inline-block;border:1px solid var(--line);padding:4px 12px;border-radius:99px;color:var(--mute);font-size:.85rem}
+.tag i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#37e07a;margin-right:8px;box-shadow:0 0 10px #37e07a}
+h1{font-size:clamp(2.6rem,10vw,4.8rem);margin:16px 0;background:linear-gradient(90deg,#fff,#ff6b98 60%,#d4145a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mute);max-width:460px}
+.btn{display:inline-block;color:#fff;padding:13px 26px;text-decoration:none;font-weight:600;margin:20px 10px 0 0;background:linear-gradient(135deg,#d4145a,#7a0a28);box-shadow:0 8px 30px #d4145a55;clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%,0 50%);transition:transform .2s}
+.btn:hover{transform:translateY(-3px)}.btn.o{background:#26061388;box-shadow:inset 0 0 0 1px var(--red)}
+.hero img{width:100%;max-width:300px;justify-self:center;animation:fl 5s ease-in-out infinite;filter:drop-shadow(0 0 50px #d4145a88)}
+@keyframes fl{50%{transform:translateY(-14px) rotate(2deg)}}
+h2{font-size:1.9rem;margin-bottom:6px}.sub{color:var(--mute);margin-bottom:22px}
+section{padding:44px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.card{background:#2b061380;border:1px solid var(--line);padding:20px;border-radius:6px;transition:.25s}
+.card:hover{border-color:var(--red);transform:translateY(-4px);box-shadow:0 10px 30px #d4145a22}
+.card b{font:700 1.7rem 'Chakra Petch';color:#ff6b98}.card h3{margin:6px 0;font-size:1.1rem}.card p{color:var(--mute);font-size:.93rem}
+.step{counter-increment:s}.step::before{content:"0" counter(s);font:700 2rem 'Chakra Petch';color:var(--red)}
+.steps{counter-reset:s}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px}
+.chip,.more{font:600 .9rem Figtree,sans-serif;color:var(--mute);background:transparent;border:1px solid var(--line);padding:6px 16px;border-radius:99px;cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--red);border-color:var(--red);color:#fff}
+.more{display:block;margin:6px auto 0;color:var(--text)}
+.tl{border-left:2px solid var(--line);margin-left:8px;padding-left:22px}
+.tl article{position:relative;background:#2b061380;border:1px solid var(--line);padding:16px;margin-bottom:16px;border-radius:6px;overflow-wrap:anywhere}
+.tl article::before{content:"";position:absolute;left:-31px;top:20px;width:14px;height:14px;border-radius:50%;background:var(--red);box-shadow:0 0 14px var(--red)}
+.tl small{color:var(--mute)}
+.badge{display:inline-block;background:#d4145a33;border:1px solid var(--red);color:#ff9bb9;font-size:.75rem;padding:1px 10px;border-radius:99px;margin-right:8px}
+.t{white-space:pre-wrap;margin-top:8px}.t.clamp{max-height:7.5em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 60%,transparent)}
+.rd{background:none;border:0;color:#ff6b98;font:600 .9rem Figtree,sans-serif;cursor:pointer;padding:6px 0}
+.tl img{max-width:100%;border-radius:4px;margin-top:10px}
+footer{border-top:1px solid var(--line);color:var(--mute);text-align:center;padding:28px 20px;margin-top:30px}
+.rv{opacity:0;transform:translateY(24px);transition:.7s}.rv.on{opacity:1;transform:none}
+@media(max-width:620px){.hero{grid-template-columns:1fr;padding-top:36px}.hero img{order:-1;max-width:190px}nav a:not(:first-of-type){display:none}}
 </style>
 </head>
 <body>
-<nav><img src="logo.png" alt=""><b>Abhinaya</b><a href="#update">Log update</a></nav>
-<section class="hero">
+<nav><div class="wrap"><img src="logo.png" alt=""><span class="brand">ABHINAYA RP</span><a href="#pengumuman">Pengumuman</a><a href="#update">Update</a><a href="#gabung">Gabung</a></div></nav>
+<div class="wrap">
+<header class="hero">
   <div>
+    <span class="tag"><i></i>Server aktif</span>
     <h1>Abhinaya Roleplay</h1>
     <p>Bikin karaktermu, cari kerja, dan tulis ceritamu sendiri di kota Abhinaya.</p>
-    <a class="btn" id="discord" target="_blank" rel="noopener">Gabung Discord</a>
-    <a class="btn" id="copy" href="#">Salin IP server</a>
+    <a class="btn" id="discord" target="_blank" rel="noopener">Gabung Discord</a><a class="btn o" id="copy" href="#">Salin IP server</a>
   </div>
   <img src="logo.png" alt="Logo Abhinaya Roleplay">
+</header>
+<section id="pengumuman" class="rv">
+  <h2>Pengumuman</h2><p class="sub">Info terbaru dari staf, langsung dari Discord.</p>
+  <div id="ann"><p class="sub">Memuat…</p></div>
 </section>
-<section id="update">
-  <h2>Log update</h2>
-  <div id="list"><p>Memuat update…</p></div>
+<section id="update" class="rv">
+  <h2>Log update</h2><p class="sub">Perubahan dan fitur baru di server.</p>
+  <div id="list"><p class="sub">Memuat…</p></div>
 </section>
-<footer>Abhinaya Roleplay</footer>
+<section id="gabung" class="rv">
+  <h2>Cara gabung</h2><p class="sub">Tiga langkah, langsung main.</p>
+  <div class="grid steps">
+    <div class="card step"><h3>Masuk Discord</h3><p>Baca peraturan dan ikuti panduannya.</p></div>
+    <div class="card step"><h3>Buat karakter</h3><p>Daftar lewat prosedur di Discord.</p></div>
+    <div class="card step"><h3>Masuk server</h3><p>Salin IP di atas, sambung lewat SA-MP.</p></div>
+  </div>
+</section>
+</div>
+<footer>© Abhinaya Roleplay</footer>
 <script>
-// GANTI dua baris ini
-const INVITE = 'https://discord.gg/VEcsvxvb73';
+const INVITE = 'https://discord.gg/7ExsyGQDMg';
 const IP = '139.99.45.78:7010';
-
 document.getElementById('discord').href = INVITE;
 const copy = document.getElementById('copy');
-copy.onclick = async e => {
-  e.preventDefault();
-  try { await navigator.clipboard.writeText(IP); copy.textContent = 'IP tersalin'; }
-  catch { copy.textContent = IP; }
-};
+copy.onclick = async e => { e.preventDefault(); try { await navigator.clipboard.writeText(IP); copy.textContent = 'IP tersalin ✓'; } catch { copy.textContent = IP; } };
+const io = new IntersectionObserver(es => es.forEach(x => x.isIntersecting && x.target.classList.add('on')), { threshold: .05 });
+document.querySelectorAll('.rv').forEach(n => io.observe(n));
 
-const list = document.getElementById('list');
-let last = '';
-function el(tag, text) { const n = document.createElement(tag); if (text) n.textContent = text; return n; }
-async function load() {
+const el = (t, x, c) => { const n = document.createElement(t); if (x) n.textContent = x; if (c) n.className = c; return n; };
+function card(u) {
+  const a = el('article');
+  const meta = el('small'); meta.append(el('span', u.category, 'badge'), u.author + ' · ' + new Date(u.time).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }));
+  const t = el('div', u.text, 't'); a.append(meta, t);
+  if (u.text.length > 240 || u.text.split('\n').length > 5) {
+    t.classList.add('clamp');
+    const b = el('button', 'Baca selengkapnya', 'rd');
+    b.onclick = () => { const o = t.classList.toggle('clamp'); b.textContent = o ? 'Baca selengkapnya' : 'Tutup'; };
+    a.append(b);
+  }
+  u.images.forEach(s => { const i = el('img'); i.src = s; i.alt = 'Lampiran'; a.append(i); });
+  return a;
+}
+function feed(root, items, empty) {
+  if (!items.length) return root.replaceChildren(el('p', empty, 'sub'));
+  const cats = ['Semua', ...new Set(items.map(i => i.category))];
+  let cat = 'Semua', shown = 5;
+  const chips = el('div', '', 'chips'), box = el('div', '', 'tl'), more = el('button', 'Muat lebih banyak', 'more');
+  root.replaceChildren(chips, box, more);
+  function draw() {
+    chips.replaceChildren(...(cats.length > 2 ? cats : []).map(c => {
+      const b = el('button', c, 'chip' + (c === cat ? ' on' : '')); b.onclick = () => { cat = c; shown = 5; draw(); }; return b; }));
+    const list = items.filter(i => cat === 'Semua' || i.category === cat);
+    box.replaceChildren(...list.slice(0, shown).map(card));
+    more.style.display = list.length > shown ? '' : 'none';
+  }
+  more.onclick = () => { shown += 5; draw(); };
+  draw();
+}
+(async () => {
   try {
     const d = await (await fetch('updates.json?t=' + Date.now())).json();
-    const sig = JSON.stringify(d);
-    if (sig === last) return;
-    last = sig;
-    list.replaceChildren(...d.updates.map(u => {
-      const a = el('article');
-      const when = new Date(u.time).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
-      a.append(el('small', u.author + ', ' + when), el('div', u.text));
-      u.images.forEach(src => { const i = el('img'); i.src = src; i.alt = 'Lampiran update'; a.append(i); });
-      return a;
-    }));
-    if (!d.updates.length) list.append(el('p', d.online ? 'Belum ada update.' : 'Bot Discord belum tersambung.'));
+    feed(document.getElementById('ann'), d.announcements || [], 'Belum ada pengumuman.');
+    feed(document.getElementById('list'), d.updates || [], 'Belum ada update.');
   } catch {
-    if (!last) list.replaceChildren(el('p', 'Update belum bisa dimuat. Pastikan server.js sudah jalan.'));
+    ['ann', 'list'].forEach(id => document.getElementById(id).replaceChildren(el('p', 'Belum bisa dimuat.', 'sub')));
   }
-}
-load(); setInterval(load, 15000);
+})();
 </script>
 </body>
 </html>
