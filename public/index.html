@@ -129,16 +129,9 @@ const el = (t, x, c) => { const n = document.createElement(t); if (x) n.textCont
 $('discord').href = INVITE;
 
 const STAR = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.9L22 10l-5.5 4.8L18 22l-6-3.6L6 22l1.5-7.2L2 10l7.1-1.1z"/></svg>';
-document.addEventListener('pointerdown', e => {
-  for (let i = 0; i < 6; i++) {
-    const s = el('div', '', 'spark'); s.innerHTML = STAR;
-    const a = Math.random() * 6.28, r = 30 + Math.random() * 40;
-    s.style.cssText = `left:${e.clientX - 7}px;top:${e.clientY - 7}px;--x:${Math.cos(a) * r}px;--y:${Math.sin(a) * r}px`;
-    document.body.append(s); setTimeout(() => s.remove(), 700);
-  }
-});
 $('copy').onclick = async e => {
   e.preventDefault();
+ 
   try { await navigator.clipboard.writeText(IP); $('copy').textContent = 'IP tersalin ✓'; }
   catch { $('copy').textContent = IP; }
 };
