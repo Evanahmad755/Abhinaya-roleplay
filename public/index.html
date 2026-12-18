@@ -1,64 +1,88 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14020a">
 <title>Abhinaya Roleplay</title>
 <link rel="icon" href="logo.png">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#14020a;--line:#6a1631;--red:#d4145a;--text:#fbeef1;--mute:#c799a5}
-*{box-sizing:border-box;margin:0}
+:root{--bg:#14020a;--red:#d4145a;--text:#fbeef1;--mute:#d8aab8}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font:16px/1.6 Figtree,sans-serif;overflow-x:hidden;
- background-image:radial-gradient(60% 40% at 80% 0%,#a80c3855,transparent),radial-gradient(50% 40% at 0% 40%,#5c102966,transparent),
- linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:auto,auto,48px 48px,48px 48px}
+body{background:var(--bg);color:var(--text);font:16px/1.6 Figtree,sans-serif;overflow-x:hidden;padding-bottom:calc(86px + env(safe-area-inset-bottom,0px));min-height:100vh;
+ background-image:radial-gradient(55% 40% at 85% 5%,#d4145a66,transparent),radial-gradient(50% 45% at 5% 45%,#7a0a8a55,transparent),radial-gradient(60% 40% at 70% 95%,#a80c3866,transparent)}
 h1,h2,h3,.brand{font-family:'Chakra Petch',sans-serif;line-height:1.1}
-.wrap{max-width:920px;margin:auto;padding:0 20px}
-nav{position:sticky;top:0;z-index:5;backdrop-filter:blur(12px);background:#14020acc;border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:10px;height:58px}
-nav img{width:30px}.brand{font-weight:700;letter-spacing:.5px}
-nav a{color:var(--mute);text-decoration:none;margin-left:16px;font-size:.95rem}
+.wrap{max-width:920px;margin:auto;padding:0 18px;position:relative;z-index:1}
+
+/* liquid glass */
+.glass{position:relative;background:linear-gradient(135deg,#ffffff2e,#ffffff0a 60%,#ffffff18);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);
+ border:1px solid #ffffff38;box-shadow:inset 0 1px 0 #ffffff66,inset 0 -1px 0 #ffffff14,inset 0 0 18px #ffffff10,0 10px 36px #00000059}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(160deg,#ffffff40,transparent 35%);opacity:.5;pointer-events:none}
+
+/* floating objects */
+#fx{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.fo{position:absolute;opacity:.55;animation:drift var(--t) ease-in-out infinite alternate;filter:drop-shadow(0 0 14px #d4145a99)}
+.fo svg,.fo img{width:100%;height:100%;display:block}
+@keyframes drift{from{transform:translate(0,0) rotate(0)}to{transform:translate(var(--dx),var(--dy)) rotate(var(--r))}}
+.spark{position:fixed;width:14px;height:14px;color:#ff9bb9;pointer-events:none;z-index:20;animation:pop .7s ease-out forwards}
+@keyframes pop{to{transform:translate(var(--x),var(--y)) scale(.2) rotate(180deg);opacity:0}}
+
+nav{position:sticky;top:calc(10px + env(safe-area-inset-top,0px));z-index:10;margin:10px auto 0;width:calc(100% - 20px);max-width:880px;border-radius:99px;padding:0 10px 0 14px}
+nav .in{display:flex;align-items:center;gap:10px;height:54px;position:relative;z-index:1}
+nav img{width:28px}.brand{font-weight:700;letter-spacing:.5px;font-size:.95rem}
+nav a{color:var(--text);opacity:.8;text-decoration:none;margin-left:12px;font-size:.9rem}
 nav a:first-of-type{margin-left:auto}
-.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:center;padding:64px 0 40px}
-.tag{display:inline-block;border:1px solid var(--line);padding:4px 12px;border-radius:99px;color:var(--mute);font-size:.85rem}
+#snd{font-size:1.05rem;width:38px;height:38px;border-radius:50%;border:1px solid #ffffff38;background:#ffffff1c;color:#fff;cursor:pointer;margin-left:8px}
+
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:center;padding:56px 0 30px}
+.tag{display:inline-block;padding:5px 14px;border-radius:99px;font-size:.85rem;color:var(--mute)}
 .tag i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#37e07a;margin-right:8px;box-shadow:0 0 10px #37e07a}
-h1{font-size:clamp(2.6rem,10vw,4.8rem);margin:16px 0;background:linear-gradient(90deg,#fff,#ff6b98 60%,#d4145a);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-size:clamp(2.6rem,10vw,4.8rem);margin:16px 0;background:linear-gradient(90deg,#fff,#ff8fb1 60%,#d4145a);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{color:var(--mute);max-width:460px}
-.btn{display:inline-block;color:#fff;padding:13px 26px;text-decoration:none;font-weight:600;margin:20px 10px 0 0;background:linear-gradient(135deg,#d4145a,#7a0a28);box-shadow:0 8px 30px #d4145a55;clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%,0 50%);transition:transform .2s}
-.btn:hover{transform:translateY(-3px)}.btn.o{background:#26061388;box-shadow:inset 0 0 0 1px var(--red)}
-.hero img{width:100%;max-width:300px;justify-self:center;animation:fl 5s ease-in-out infinite;filter:drop-shadow(0 0 50px #d4145a88)}
+.btn{display:inline-block;color:#fff;padding:13px 26px;text-decoration:none;font-weight:600;margin:20px 10px 0 0;border-radius:99px;background:linear-gradient(135deg,#ff3c7899,#a80c3880);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid #ffffff55;box-shadow:inset 0 1px 0 #ffffff77,0 8px 28px #d4145a55;transition:transform .2s}
+.btn:active{transform:scale(.95)}.btn.o{background:#ffffff1a}
+.hero img{width:100%;max-width:290px;justify-self:center;animation:fl 5s ease-in-out infinite;filter:drop-shadow(0 0 50px #d4145a99)}
 @keyframes fl{50%{transform:translateY(-14px) rotate(2deg)}}
 h2{font-size:1.9rem;margin-bottom:6px}.sub{color:var(--mute);margin-bottom:22px}
-section{padding:44px 0}
+section{padding:40px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-.card{background:#2b061380;border:1px solid var(--line);padding:20px;border-radius:6px;transition:.25s}
-.card:hover{border-color:var(--red);transform:translateY(-4px);box-shadow:0 10px 30px #d4145a22}
-.card b{font:700 1.7rem 'Chakra Petch';color:#ff6b98}.card h3{margin:6px 0;font-size:1.1rem}.card p{color:var(--mute);font-size:.93rem}
-.step{counter-increment:s}.step::before{content:"0" counter(s);font:700 2rem 'Chakra Petch';color:var(--red)}
+.card{padding:20px;border-radius:24px;transition:transform .25s}
+.card:active{transform:scale(.97)}
+.card h3{margin:6px 0;font-size:1.1rem}.card p{color:var(--mute);font-size:.93rem}
+.step{counter-increment:s}.step::after{content:"0" counter(s);font:700 2rem 'Chakra Petch';color:#ff8fb1;display:block}
 .steps{counter-reset:s}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px}
-.chip,.more{font:600 .9rem Figtree,sans-serif;color:var(--mute);background:transparent;border:1px solid var(--line);padding:6px 16px;border-radius:99px;cursor:pointer;white-space:nowrap}
-.chip.on{background:var(--red);border-color:var(--red);color:#fff}
-.more{display:block;margin:6px auto 0;color:var(--text)}
-.tl{border-left:2px solid var(--line);margin-left:8px;padding-left:22px}
-.tl article{position:relative;background:#2b061380;border:1px solid var(--line);padding:16px;margin-bottom:16px;border-radius:6px;overflow-wrap:anywhere}
-.tl article::before{content:"";position:absolute;left:-31px;top:20px;width:14px;height:14px;border-radius:50%;background:var(--red);box-shadow:0 0 14px var(--red)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 14px}
+.chip,.more{font:600 .88rem Figtree,sans-serif;color:var(--text);background:#ffffff1a;border:1px solid #ffffff38;padding:7px 16px;border-radius:99px;cursor:pointer;white-space:nowrap;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.chip.on{background:linear-gradient(135deg,#ff3c78bb,#a80c38aa);border-color:#ffffff66}
+.more{display:block;margin:6px auto 0}
+.tl article{padding:16px;margin-bottom:14px;border-radius:24px;overflow-wrap:anywhere}
+.tl article>*{position:relative;z-index:1}
 .tl small{color:var(--mute)}
-.badge{display:inline-block;background:#d4145a33;border:1px solid var(--red);color:#ff9bb9;font-size:.75rem;padding:1px 10px;border-radius:99px;margin-right:8px}
-.t{white-space:pre-wrap;margin-top:8px}.t.clamp{max-height:7.5em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 60%,transparent)}
-.rd{background:none;border:0;color:#ff6b98;font:600 .9rem Figtree,sans-serif;cursor:pointer;padding:6px 0}
-.tl img{max-width:100%;border-radius:4px;margin-top:10px}
-footer{border-top:1px solid var(--line);color:var(--mute);text-align:center;padding:28px 20px;margin-top:30px}
+.badge{display:inline-block;background:#d4145a55;border:1px solid #ffffff44;color:#ffd0de;font-size:.75rem;padding:1px 10px;border-radius:99px;margin-right:8px}
+.t{white-space:pre-wrap;margin-top:8px}.t.clamp{max-height:7.5em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+.rd{background:none;border:0;color:#ff9bb9;font:600 .9rem Figtree,sans-serif;cursor:pointer;padding:6px 0}
+.tl img{max-width:100%;border-radius:14px;margin-top:10px}
+footer{text-align:center;color:var(--mute);padding:26px;position:relative;z-index:1}
+
+/* ticker */
+#ticker{position:fixed;z-index:12;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));height:44px;border-radius:99px;overflow:hidden;display:flex;align-items:center}
+.track{display:flex;width:max-content;animation:run 38s linear infinite;position:relative;z-index:1}
+.track span{white-space:nowrap;padding-right:2em;font-size:.92rem}
+@keyframes run{to{transform:translateX(-50%)}}
+
 .rv{opacity:0;transform:translateY(24px);transition:.7s}.rv.on{opacity:1;transform:none}
-@media(max-width:620px){.hero{grid-template-columns:1fr;padding-top:36px}.hero img{order:-1;max-width:190px}nav a:not(:first-of-type){display:none}}
+@media(max-width:620px){.hero{grid-template-columns:1fr;padding-top:34px}.hero img{order:-1;max-width:180px}nav a:not(:first-of-type){display:none}}
+@media(prefers-reduced-motion:reduce){.fo,.track,.hero img{animation:none}}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><img src="logo.png" alt=""><span class="brand">ABHINAYA RP</span><a href="#pengumuman">Pengumuman</a><a href="#update">Update</a><a href="#gabung">Gabung</a></div></nav>
+<div id="fx"></div>
+<nav class="glass"><div class="in"><img src="logo.png" alt=""><span class="brand">ABHINAYA RP</span><a href="#pengumuman">Pengumuman</a><a href="#update">Update</a><a href="#gabung">Gabung</a><button id="snd" aria-label="Suara">🔊</button></div></nav>
 <div class="wrap">
 <header class="hero">
   <div>
-    <span class="tag"><i></i>Server aktif</span>
+    <span class="tag glass"><i></i>Server aktif</span>
     <h1>Abhinaya Roleplay</h1>
     <p>Bikin karaktermu, cari kerja, dan tulis ceritamu sendiri di kota Abhinaya.</p>
     <a class="btn" id="discord" target="_blank" rel="noopener">Gabung Discord</a><a class="btn o" id="copy" href="#">Salin IP server</a>
@@ -76,25 +100,96 @@ footer{border-top:1px solid var(--line);color:var(--mute);text-align:center;padd
 <section id="gabung" class="rv">
   <h2>Cara gabung</h2><p class="sub">Tiga langkah, langsung main.</p>
   <div class="grid steps">
-    <div class="card step"><h3>Masuk Discord</h3><p>Baca peraturan dan ikuti panduannya.</p></div>
-    <div class="card step"><h3>Buat karakter</h3><p>Daftar lewat prosedur di Discord.</p></div>
-    <div class="card step"><h3>Masuk server</h3><p>Salin IP di atas, sambung lewat SA-MP.</p></div>
+    <div class="card glass step"><h3>Masuk Discord</h3><p>Baca peraturan dan ikuti panduannya.</p></div>
+    <div class="card glass step"><h3>Buat karakter</h3><p>Daftar lewat prosedur di Discord.</p></div>
+    <div class="card glass step"><h3>Masuk server</h3><p>Salin IP di atas, sambung lewat SA-MP.</p></div>
   </div>
 </section>
 </div>
 <footer>© Abhinaya Roleplay</footer>
+<div id="ticker" class="glass"><div class="track"><span id="tk1"></span><span id="tk2"></span></div></div>
+
 <script>
+// Kalau web ini ditaruh di InfinityFree, ganti jadi:
+// 'https://evanahmad755.github.io/Abhinaya-roleplay/updates.json'
+const DATA = 'updates.json';
 const INVITE = 'https://discord.gg/7ExsyGQDMg';
 const IP = '139.99.45.78:7010';
-document.getElementById('discord').href = INVITE;
-const copy = document.getElementById('copy');
-copy.onclick = async e => { e.preventDefault(); try { await navigator.clipboard.writeText(IP); copy.textContent = 'IP tersalin ✓'; } catch { copy.textContent = IP; } };
+
+const $ = id => document.getElementById(id);
+const el = (t, x, c) => { const n = document.createElement(t); if (x) n.textContent = x; if (c) n.className = c; return n; };
+$('discord').href = INVITE;
+
+/* ---------- suara ---------- */
+let ctx, muted = false;
+try { muted = localStorage.getItem('mute') === '1'; } catch {}
+$('snd').textContent = muted ? '🔇' : '🔊';
+function tone(f, d, type = 'sine', v = .06, slide = 0, at = 0) {
+  if (muted) return;
+  try {
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+    if (ctx.state === 'suspended') ctx.resume();
+    const t = ctx.currentTime + at, o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t);
+    if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(40, f + slide), t + d);
+    g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+    o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + d);
+  } catch {}
+}
+const sfx = {
+  click: () => tone(760, .09, 'triangle', .08, -380),
+  hover: () => tone(1500, .035, 'sine', .015),
+  ok: () => { tone(660, .12, 'sine', .07); tone(990, .18, 'sine', .07, 0, .1); }
+};
+$('snd').onclick = e => {
+  e.stopPropagation(); muted = !muted;
+  try { localStorage.setItem('mute', muted ? '1' : '0'); } catch {}
+  $('snd').textContent = muted ? '🔇' : '🔊'; if (!muted) sfx.ok();
+};
+const STAR = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.9L22 10l-5.5 4.8L18 22l-6-3.6L6 22l1.5-7.2L2 10l7.1-1.1z"/></svg>';
+document.addEventListener('pointerdown', e => {
+  if (e.target.closest('#snd')) return;
+  if (e.target.closest('a,button,.card,article')) sfx.click(); else tone(500, .05, 'sine', .03, 120);
+  for (let i = 0; i < 6; i++) {
+    const s = el('div', '', 'spark'); s.innerHTML = STAR;
+    const a = Math.random() * 6.28, r = 30 + Math.random() * 40;
+    s.style.cssText = `left:${e.clientX - 7}px;top:${e.clientY - 7}px;--x:${Math.cos(a) * r}px;--y:${Math.sin(a) * r}px`;
+    document.body.append(s); setTimeout(() => s.remove(), 700);
+  }
+});
+document.addEventListener('pointerover', e => {
+  if (e.pointerType === 'mouse' && e.target.closest('a,button,.card')) sfx.hover();
+});
+$('copy').onclick = async e => {
+  e.preventDefault();
+  try { await navigator.clipboard.writeText(IP); $('copy').textContent = 'IP tersalin ✓'; sfx.ok(); }
+  catch { $('copy').textContent = IP; }
+};
+
+/* ---------- benda melayang ---------- */
+const SVG = {
+  star: STAR,
+  spark: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.8 5 2.9 7.2 8 8-5.1.8-7.2 3-8 8-.8-5-2.9-7.2-8-8 5.1-.8 7.2-3 8-8z"/></svg>',
+  stick: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="3.5"/><rect x="11" y="8" width="2" height="7"/><rect x="3" y="15" width="18" height="6" rx="2"/></svg>',
+  pad: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 7h11A4.5 4.5 0 0 1 22 11.5v2a3.5 3.5 0 0 1-3.5 3.5c-1.3 0-2-.6-2.700-1.500L15 14.500H9l-.8 1c-.7.9-1.400 1.500-2.700 1.500A3.500 3.500 0 0 1 2 13.500v-2A4.500 4.500 0 0 1 6.500 7z"/></svg>',
+  logo: '<img src="logo.png" alt="">'
+};
+const kinds = ['logo','logo','logo','stick','stick','pad','pad','star','star','star','star','spark','spark','spark'];
+kinds.forEach(k => {
+  const o = el('div', '', 'fo'), s = k === 'logo' ? 46 + Math.random() * 40 : 22 + Math.random() * 30;
+  o.innerHTML = SVG[k];
+  o.style.cssText = `width:${s}px;height:${s}px;left:${Math.random() * 92}%;top:${Math.random() * 90}%;color:${k === 'star' || k === 'spark' ? '#ffd0de' : '#ff6b98'};` +
+    `--t:${9 + Math.random() * 12}s;--dx:${(Math.random() - .5) * 220}px;--dy:${(Math.random() - .5) * 260}px;--r:${(Math.random() - .5) * 120}deg;animation-delay:${-Math.random() * 10}s`;
+  $('fx').append(o);
+});
+
+/* ---------- reveal ---------- */
 const io = new IntersectionObserver(es => es.forEach(x => x.isIntersecting && x.target.classList.add('on')), { threshold: .05 });
 document.querySelectorAll('.rv').forEach(n => io.observe(n));
 
-const el = (t, x, c) => { const n = document.createElement(t); if (x) n.textContent = x; if (c) n.className = c; return n; };
+/* ---------- feed ---------- */
 function card(u) {
-  const a = el('article');
+  const a = el('article', '', 'glass');
   const meta = el('small'); meta.append(el('span', u.category, 'badge'), u.author + ' · ' + new Date(u.time).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }));
   const t = el('div', u.text, 't'); a.append(meta, t);
   if (u.text.length > 240 || u.text.split('\n').length > 5) {
@@ -122,13 +217,25 @@ function feed(root, items, empty) {
   more.onclick = () => { shown += 5; draw(); };
   draw();
 }
+
+/* ---------- teks berjalan ---------- */
+function ticker(extra) {
+  const parts = ['Selamat datang di Abhinaya Roleplay', 'IP server: ' + IP, 'Gabung Discord kami'];
+  if (extra) parts.unshift(extra);
+  const t = (' ✦ ' + parts.join(' ✦ ') + ' ✦ ').repeat(3);
+  $('tk1').textContent = t; $('tk2').textContent = t;
+}
+ticker();
+
 (async () => {
   try {
-    const d = await (await fetch('updates.json?t=' + Date.now())).json();
-    feed(document.getElementById('ann'), d.announcements || [], 'Belum ada pengumuman.');
-    feed(document.getElementById('list'), d.updates || [], 'Belum ada update.');
+    const d = await (await fetch(DATA + '?t=' + Date.now())).json();
+    const ann = d.announcements || [];
+    feed($('ann'), ann, 'Belum ada pengumuman.');
+    feed($('list'), d.updates || [], 'Belum ada update.');
+    if (ann[0]) ticker('📢 ' + ann[0].text.split('\n')[0].slice(0, 90));
   } catch {
-    ['ann', 'list'].forEach(id => document.getElementById(id).replaceChildren(el('p', 'Belum bisa dimuat.', 'sub')));
+    ['ann', 'list'].forEach(id => $(id).replaceChildren(el('p', 'Belum bisa dimuat.', 'sub')));
   }
 })();
 </script>
